@@ -2386,6 +2386,32 @@ describe('simulator', function() {
 
   });
 
+  // ── Custom BPMN tests (simu10-rs parity) ──────────────────────────
+
+  describe('custom', function() {
+
+    verify('inclusive-gateway-example', (fixture) => {
+
+      // given — take all outgoing flows (matches Rust dry-run)
+      setConfig(element('Gateway_1ikpdyk'), {
+        activeOutgoing: [
+          element('Flow_043v5ah'),
+          element('Flow_17qwssc'),
+          element('Flow_1i51356')
+        ]
+      });
+
+      // when
+      trigger({
+        element: element('Event_0lsgbit')
+      });
+
+      // then
+      expectTrace(fixture());
+    });
+
+  });
+
 });
 
 
