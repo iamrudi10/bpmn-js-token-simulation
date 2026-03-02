@@ -2410,6 +2410,29 @@ describe('simulator', function() {
       expectTrace(fixture());
     });
 
+
+    verify('example', (fixture) => {
+
+      // given — ATM demo: take Account Balance path at the exclusive gateway
+      setConfig(element('ExclusiveGateway_13kuced'), {
+        activeOutgoing: element('SequenceFlow_091wldx')
+      });
+
+      // when — start the process; all tasks auto-complete
+      trigger({
+        element: element('StartEvent_0offpno')
+      });
+
+      // fire message boundary on the Account Balance subprocess
+      // (subprocess body is waiting at the conditional catch event)
+      trigger({
+        element: element('BoundaryEvent_07intkn')
+      });
+
+      // then
+      expectTrace(fixture());
+    });
+
   });
 
 });
